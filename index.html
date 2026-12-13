@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프밍언 기말 카드</title>
+<style>
+:root{--bg:#0f1115;--panel:#181b22;--line:#2a2f3a;--txt:#e6e8ee;--sub:#9aa3b2;--acc:#6aa8ff;--ok:#3fb950;--no:#f85149;--star:#f2c14e;--code:#11141a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:5;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0 12px 0 0}
+.tab{background:none;border:1px solid var(--line);color:var(--sub);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:14px}
+.tab.on{color:var(--txt);border-color:var(--acc);background:#1d2533}
+main{max-width:860px;margin:0 auto;padding:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+label.chk{display:inline-flex;align-items:center;gap:6px;margin:4px 12px 4px 0;cursor:pointer;font-size:14px}
+select,button.btn{background:#222734;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:14px;cursor:pointer}
+button.btn.primary{background:var(--acc);color:#0b0d12;border-color:var(--acc);font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.muted{color:var(--sub);font-size:13px}
+.card{min-height:300px;display:flex;flex-direction:column;cursor:pointer}
+.meta{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;margin-bottom:10px}
+.badge{border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--sub)}
+.badge.star{color:var(--star);border-color:#5a4a1c}
+.badge.exam{color:#ff9b9b;border-color:#6b2a2a}
+.q{font-size:19px;font-weight:600}
+.a{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:16px;cursor:auto}
+.kw{margin-bottom:10px}
+.kw span{display:inline-block;background:#2b2412;color:var(--star);border-radius:6px;padding:1px 8px;margin:2px 4px 2px 0;font-size:14px}
+.hint{margin-top:auto;padding-top:14px;color:var(--sub);font-size:13px;text-align:center}
+.judge{display:flex;gap:12px;margin-top:12px}
+.judge button{flex:1;padding:14px;font-size:17px;font-weight:700;border-radius:10px;border:none;cursor:pointer}
+.judge .x{background:#3a1d1f;color:#ffb4b0}.judge .o{background:#16331f;color:#9be9a8}
+.bar{height:6px;background:#222734;border-radius:4px;overflow:hidden;margin:6px 0 12px}
+.bar>div{height:100%;background:var(--acc)}
+pre,code{font-family:Consolas,"D2Coding",monospace;font-size:14px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;white-space:pre;margin:8px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#1d2230}
+.sum h2{margin:4px 0 8px;font-size:20px}
+.sum h3{margin:18px 0 6px;font-size:16px;color:var(--acc)}
+.sum ul{margin:4px 0;padding-left:20px}
+.s3{color:var(--star);font-weight:700}
+.stats td.num{text-align:right}
+@media (max-width:600px){
+header{padding:8px 10px;gap:6px}header h1{font-size:15px;width:100%;margin:0}
+.tab{flex:1;padding:9px 0;font-size:15px}
+main{padding:10px}.panel{padding:13px}
+.q{font-size:17px}.a{font-size:15px}
+.card{min-height:55vh}
+.judge{position:sticky;bottom:8px}.judge button{padding:18px}
+table{display:block;overflow-x:auto;font-size:13px}
+pre,code{font-size:13px}
+select,button.btn{padding:10px 12px;font-size:15px}
+}
+button,.card{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media print{header,.noprint{display:none}body{background:#fff;color:#000}.panel{border:1px solid #ccc;break-inside:avoid-page}th{background:#eee}pre{background:#f6f6f6;color:#000}.sum h3{color:#0645ad}.s3{color:#b8860b}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📘 프밍언 기말</h1>
+  <button class="tab" data-tab="sum">요약</button>
+  <button class="tab" data-tab="quiz">카드</button>
+  <button class="tab" data-tab="stat">통계</button>
+</header>
+<main id="app"></main>
+<script>window.CHAPTERS = [];</script>
+<script src="data/ch05.js"></script>
+<script src="data/ch06.js"></script>
+<script src="data/ch07.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
